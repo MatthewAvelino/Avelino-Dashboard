@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Welcome Back</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* GIF Background */
+        .gif-bg {
+            position: fixed;
+            inset: 0;
+            background: url("skyfallblue.gif") center/cover no-repeat;
+            z-index: -2;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: -1;
+        }
+
+        /* Center text */
+        .center-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+        }
+
+        .center-text h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .center-text p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        .center-text button {
+            margin-top: 25px;
+            padding: 12px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            background: #1d9bf0;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 360px;
+            height: 100%;
+            background: white;
+            padding: 40px;
+            transition: 0.4s ease;
+            box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .sidebar h2 {
+            color: #0a1a2f;
+            margin-bottom: 15px;
+        }
+
+        .sidebar p {
+            color: #444;
+            margin-bottom: 25px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: white;
+            background: #1f4fd8;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .sidebar a.signup {
+            background: #1d9bf0;
+        }
+
+        .close-btn {
+            margin-top: 15px;
+            background: #ddd;
+            color: #333;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        footer {
+            position: fixed;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            color: #bbb;
+            font-size: 14px;
+        }
+
+        @media (max-width: 500px) {
+            .sidebar {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="gif-bg"></div>
+<div class="overlay"></div>
+
+<!-- Center Content -->
+<div class="center-text">
+    <h1 style="font-size:100px;">Welcome Back</h1>
+    <p>Select an option to continue</p>
+    <button onclick="toggleSidebar()">Get Started</button>
+</div>
+
+<!-- Slide-in Sidebar -->
+<div class="sidebar" id="sidebar">
+    <h2>Welcome</h2>
+    <p>Choose an option below</p>
+
+    <a href="signup.php" class="signup">Sign Up</a>
+    <a href="login.php">Login</a>
+
+    <button class="close-btn" onclick="toggleSidebar()">Close</button>
+</div>
+
+<footer>
+    © Matthew Avelino
+</footer>
+
+<script>
+    function toggleSidebar() {
+        document.getElementById("sidebar").classList.toggle("active");
+    }
+</script>
+
+</body>
+</html>
+
